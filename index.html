@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="ru" data-mode="scroll">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Домашняя работа по математике ОГЭ № 18. Геометрия на клетчатой бумаге, проверка ответов и черновик с ручкой.">
+  <meta name="theme-color" content="#f5f8ff">
+  <title>ОГЭ № 18 · Геометрия на клетках | igor_exam</title>
+  <style>:root {
+  color-scheme: light;
+  --page: #f5f8ff;
+  --paper: #fff;
+  --ink: #14284c;
+  --subtle: #485e7d;
+  --line: #cddbf1;
+  --blue: #204aae;
+  --blue-deep: #173685;
+  --yellow: #ffe486;
+  --green: #176247;
+  --red: #982c37;
+  --grid: #a7bdd9;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 114px; }
+body { background: var(--page); color: var(--ink); margin: 0; font-size: 1rem; line-height: 1.55; }
+a { color: var(--blue); text-underline-offset: .22em; }
+button, input, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #7d58bc; outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.12; }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.38rem); letter-spacing: -.035em; }
+h3 { font-size: 1.18rem; letter-spacing: -.014em; }
+.shell { max-width: 1090px; width: calc(100% - 48px); margin-inline: auto; }
+.site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.header-inner nav { display: flex; gap: clamp(12px, 3vw, 28px); }
+.header-inner nav a { font-weight: 650; color: var(--ink); text-decoration: none; }
+.header-inner nav a:hover, .footer a:hover { text-decoration: underline; }
+.brand { display: inline-flex; gap: 9px; align-items: center; color: var(--ink); font-weight: 800; text-decoration: none; letter-spacing: -.04em; }
+.brand-icon { width: 23px; height: 23px; border-radius: 6px; background: repeating-linear-gradient(90deg, transparent 0 6px, #385db3 6px 7px), repeating-linear-gradient(0deg,#224caf 0 6px,#385db3 6px 7px); border: 1px solid #224caf; box-shadow: inset 6px -6px 0 -3px var(--yellow); }
+.hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) .72fr; gap: 32px; align-items: center; padding: clamp(28px, 5vw, 61px); margin: 28px 0 48px; border: 1px solid #c5d6f1; border-radius: 26px; background: #e8f0ff; }
+.subject { color: var(--blue-deep); font-weight: 750; margin-bottom: 13px; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.65rem); letter-spacing: -.068em; }
+.intro { margin-top: 17px; color: var(--subtle); font-size: clamp(1.04rem, 1.9vw, 1.17rem); max-width: 32rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.button, .modes button, .small-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 15px; border: 1px solid var(--line); border-radius: 10px; color: var(--blue-deep); background: var(--paper); font-weight: 700; text-decoration: none; }
+.button:hover, .modes button:hover, .small-button:hover { border-color: var(--blue); }
+.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+.primary:hover { background: var(--blue-deep); }
+.hero-drawing { display: grid; place-items: center; }
+.hero-drawing .diagram { width: 100%; max-width: 360px; --grid: #a1b8df; --figure-fill: #ffe486; --figure-line: #204aae; }
+.hero-drawing .diagram svg { border-radius: 20px; box-shadow: 0 12px 30px #24467419; }
+.theory { margin-bottom: 51px; }
+.section-intro { color: var(--subtle); margin-top: 9px; max-width: 64ch; }
+.formula-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 19px 0 14px; }
+.formula, .example, .task { background: var(--paper); border: 1px solid var(--line); border-radius: 17px; }
+.formula { padding: 19px; }
+.formula h3 { margin-bottom: 10px; }
+.formula p + p { margin-top: 9px; }
+.example { display: grid; grid-template-columns: minmax(0, .66fr) minmax(0, 1fr); align-items: center; gap: 22px; padding: 22px; }
+.example-drawing { justify-self: center; }
+.example ol { margin: 9px 0 14px; padding-left: 1.5rem; }
+.example li + li { margin-top: 4px; }
+.practice-heading { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin-bottom: 17px; }
+.progress { display: grid; gap: 2px; min-width: 105px; color: var(--blue-deep); text-align: right; }
+progress { width: 100%; height: 8px; appearance: none; border: 0; border-radius: 8px; overflow: hidden; background: #dce7fa; }
+progress::-webkit-progress-bar { background: #dce7fa; }
+progress::-webkit-progress-value { background: var(--blue); }
+progress::-moz-progress-bar { background: var(--blue); }
+.ink-toolbar { position: sticky; z-index: 3; top: 0; padding: 8px 10px; background: #edf3ff; border: 1px solid #bdcfee; border-radius: 13px; box-shadow: 0 3px 14px #1f3a6810; }
+.modes { display: flex; gap: 6px; }
+.modes button { padding: 6px 11px; min-height: 42px; }
+.modes button[aria-pressed="true"] { border-color: #b28a24; background: var(--yellow); color: #302813; }
+#mode-note { color: var(--subtle); font-size: .875rem; padding: 4px 2px 0; }
+.task-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 22px; }
+.task-nav a { min-width: 39px; min-height: 39px; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); border-radius: 8px; color: var(--blue-deep); font-weight: 700; text-decoration: none; }
+.task-nav a:hover { border-color: var(--blue); }
+.task-nav a.done { background: #e0f4e9; border-color: #a2cfb7; color: var(--green); }
+.group-title { font-size: 1.45rem; margin: 29px 0 12px; }
+.task { margin-bottom: 16px; padding: clamp(12px, 2.5vw, 25px); }
+.task-heading { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 1.18rem; line-height: 1.2; }
+.number { display: grid; place-items: center; min-width: 37px; height: 37px; border-radius: 9px; background: var(--yellow); color: #302813; font-weight: 800; }
+.surface { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
+.condition { display: grid; align-content: start; gap: 12px; justify-items: start; background: #fbfdff; padding: clamp(10px, 2vw, 19px); }
+.condition p { max-width: 67ch; }
+.diagram { display: block; width: min(100%, var(--diagram-width)); margin: 0; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.diagram .grid-lines { fill: none; stroke: var(--grid); stroke-width: 1.05; }
+.diagram .figure { fill: var(--figure-fill, #d6e5fa); fill-opacity: .57; stroke: var(--figure-line, #142d5c); stroke-width: 2.75; stroke-linejoin: round; }
+.diagram .edge { stroke: var(--figure-line, #142d5c); stroke-width: 2.65; stroke-linecap: round; fill: none; }
+.diagram .guide { stroke: #315eb6; stroke-width: 2.15; stroke-dasharray: 6 4; fill: none; }
+.diagram .point { fill: #142d5c; }
+.diagram text { fill: #142d5c; font-weight: 750; font-size: 17px; paint-order: stroke; stroke: #fbfdff; stroke-width: 2.5; stroke-linejoin: round; }
+.surface-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 9px 0; }
+.surface-actions strong { margin-right: auto; font-size: .91rem; }
+.small-button { min-height: 40px; padding: 5px 9px; font-size: .875rem; }
+.small-button:disabled { opacity: .48; cursor: default; }
+.draft { height: 210px; background-color: #fff; background-image: linear-gradient(90deg,#dce7f8 1px,transparent 1px),linear-gradient(#dce7f8 1px,transparent 1px); background-size: 20px 20px; }
+.ink { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+html:not([data-mode="scroll"]) .surface, html:not([data-mode="scroll"]) .ink { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+html:not([data-mode="scroll"]) .ink { pointer-events: auto; cursor: crosshair; }
+.task details { margin-top: 11px; }
+.task summary { color: var(--blue-deep); font-weight: 650; cursor: pointer; min-height: 35px; }
+.task details p { padding-bottom: 10px; max-width: 68ch; }
+.task textarea { display: block; resize: vertical; width: 100%; min-height: 82px; margin-bottom: 11px; padding: 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); }
+.answer-row { margin-top: 13px; }
+.answer-row label { display: block; font-weight: 650; margin-bottom: 5px; }
+.answer-controls { display: flex; gap: 7px; }
+.answer-controls input { width: min(100%, 158px); min-width: 0; padding: 7px 10px; border: 1px solid #aebfe0; border-radius: 9px; color: var(--ink); background: #fff; }
+output { display: block; margin-top: 5px; color: var(--subtle); font-weight: 650; }
+output:empty { display: none; }
+output.good { color: var(--green); }
+output.wrong { color: var(--red); }
+.footer { padding: 21px 0 35px; color: var(--subtle); border-top: 1px solid var(--line); }
+.footer p + p { margin-top: 3px; }
+.footer > a { display: inline-block; margin-top: 8px; }
+@media (max-width: 690px) {
+  .shell { width: calc(100% - 24px); }
+  .header-inner { min-height: 55px; }
+  .hero { grid-template-columns: 1fr; gap: 16px; margin: 13px 0 30px; border-radius: 18px; }
+  .hero-drawing .diagram { max-width: 220px; }
+  .wide-break { display: none; }
+  .formula-grid, .example { grid-template-columns: 1fr; }
+  .formula-grid { gap: 8px; }
+  .example { padding: 13px; gap: 10px; }
+  .theory { margin-bottom: 32px; }
+  .modes { gap: 4px; }
+  .modes button { flex: 1; padding-inline: 5px; font-size: .875rem; }
+  .ink-toolbar { padding-inline: 6px; }
+  #mode-note { line-height: 1.3; }
+  .draft { height: 165px; }
+}
+@media (max-width: 365px) {
+  .header-inner nav { gap: 9px; }
+  .hero { padding: 16px; }
+  .surface-actions strong { width: 100%; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"></span>igor_exam</a>
+      <nav aria-label="Разделы сайта"><a href="#theory">Теория</a><a href="#practice">Задания</a><a href="homework.pdf">PDF</a></nav>
+    </div>
+  </header>
+  <main id="top" class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="subject">ОГЭ по математике · Домашняя работа</p>
+        <h1 id="title">№ 18. Геометрия<br class="wide-break"> на клетках</h1>
+        <p class="intro">Длины, площади и углы на клетчатой бумаге. Повтори формулы, разбери пример и реши 16 задач.</p>
+        <div class="actions"><a class="button primary" href="#practice">Начать решать</a><a class="button" href="homework.pdf">Версия для печати</a></div>
+      </div>
+      <div class="hero-drawing" id="hero-diagram"></div>
+    </section>
+
+    <section id="theory" aria-labelledby="theory-title" class="theory">
+      <h2 id="theory-title">Как решать № 18</h2>
+      <p class="section-intro">Считай промежутки между линиями сетки. Если сторона наклонная, дострой прямоугольный треугольник. Для площади сначала поищи горизонтальное основание.</p>
+      <div class="formula-grid">
+        <article class="formula"><h3>Длины</h3><p><strong>Длина наклонного отрезка</strong> равна √(Δx² + Δy²), где Δx и Δy — шаги по горизонтали и вертикали.</p><p><strong>Средняя линия</strong> равна a/2 в треугольнике и (a + b)/2 в трапеции.</p></article>
+        <article class="formula"><h3>Площади</h3><p>У <strong>треугольника</strong> S = ah/2, у <strong>параллелограмма</strong> S = ah, у <strong>трапеции</strong> S = (a + b)h/2, у <strong>ромба</strong> S = d₁d₂/2.</p><p>Если считать неудобно, обведи фигуру прямоугольником и вычти площади лишних частей.</p></article>
+        <article class="formula"><h3>Углы и круги</h3><p><strong>Тангенс</strong> равен отношению противолежащего катета к прилежащему.</p><p>Длины окружностей относятся как радиусы, а <strong>площади кругов</strong> — как квадраты радиусов.</p></article>
+      </div>
+      <article class="example">
+        <div class="example-drawing" id="example-diagram"></div>
+        <div><h3>Разбор. Площадь треугольника</h3><ol id="example-steps"></ol>
+          <form id="quick-check" class="answer-row">
+            <label for="quick-answer">Теперь найди площадь при основании 5 и высоте 3.</label>
+            <div class="answer-controls"><input id="quick-answer" type="text" inputmode="decimal" placeholder="Ответ" autocomplete="off"><button type="submit" class="button primary">Проверить</button></div>
+            <output id="quick-result" aria-live="polite"></output>
+          </form>
+        </div>
+      </article>
+    </section>
+
+    <section id="practice" aria-labelledby="practice-title">
+      <div class="practice-heading"><div><h2 id="practice-title">Домашняя работа</h2><p class="section-intro">Вводи ответы числами. Для десятичной дроби подойдут запятая и точка.</p></div><div class="progress"><strong id="progress-label">0 из 16</strong><progress id="progress" value="0" max="16" aria-label="Задачи с верным ответом"></progress></div></div>
+      <div class="ink-toolbar" aria-label="Инструменты рисования">
+        <div class="modes" role="group" aria-label="Режим работы">
+          <button type="button" data-mode="scroll" aria-pressed="true">Прокрутка</button>
+          <button type="button" data-mode="pen" aria-pressed="false">Ручка</button>
+          <button type="button" data-mode="marker" aria-pressed="false">Маркер</button>
+          <button type="button" data-mode="eraser" aria-pressed="false">Ластик</button>
+        </div>
+        <p id="mode-note">Включи ручку, чтобы писать прямо по условию и в черновике.</p>
+      </div>
+      <nav id="task-nav" class="task-nav" aria-label="Перейти к задаче"></nav>
+      <div id="tasks"></div>
+      <noscript>Для проверки ответов и рисования включи JavaScript. <a href="homework.pdf">Скачать задания в PDF</a>.</noscript>
+    </section>
+  </main>
+  <footer class="shell footer"><p>Задачи 1–4, 6–9, 12–13 подобраны по <a href="https://100ballnik.com/wp-content/uploads/2023/06/18_19_pract.pdf">материалу Школково</a>. Чертежи отрисованы заново.</p><p>Рисунки, текст и ответы сохраняются в этом браузере.</p><a href="#top">В начало</a></footer>
+  <script>// Coordinates count cells from the upper-left corner of each drawing.
+const shapes = {
+  example: { grid: [8, 6], polygon: [[1,5],[4,2],[7,5]], dashed: [[[4,2],[4,5]]],
+    labels: [["А",1,5,-12,16],["В",4,2,-6,-10],["С",7,5,5,16],["Н",4,5,-5,18]] },
+  angle1: { grid: [8,7], lines: [[[1,6],[7,6]],[[1,6],[5,1]]],
+    labels: [["O",1,6,-14,18],["A",7,6,6,16],["B",5,1,7,-5]] },
+  angle2: { grid: [8,4], lines: [[[1,3],[7,3]],[[1,3],[5,2]]],
+    labels: [["O",1,3,-14,18],["A",7,3,6,15],["B",5,2,7,-6]] },
+  diamond: { grid: [6,8], polygon: [[3,1],[4,4],[3,7],[2,4]] },
+  midpoint: { grid: [6,8], points: [[1,1],[4,4],[1,7]],
+    labels: [["B",1,1,-17,-4],["A",4,4,8,15],["C",1,7,-17,13]] },
+  midline: { grid: [10,5], polygon: [[1,4],[3,1],[9,4]],
+    labels: [["A",1,4,-12,17],["B",3,1,-15,-7],["C",9,4,6,17]] },
+  legs: { grid: [9,7], polygon: [[1,1],[1,6],[8,6]] },
+  trapMid: { grid: [12,7], polygon: [[1,6],[4,1],[10,1],[11,6]] },
+  triangle: { grid: [10,5], polygon: [[1,4],[4,1],[9,4]] },
+  parallelogram: { grid: [11,4], polygon: [[1,3],[5,1],[10,1],[6,3]] },
+  cells: { grid: [5,7], polygon: [[1,1],[2,1],[2,2],[4,2],[4,3],[2,3],[2,5],[3,5],[3,4],[4,4],[4,6],[1,6]] },
+  distance: { grid: [14,11], points: [[1,10],[13,1]], lines: [[[1,10],[13,1]]],
+    labels: [["A",1,10,-16,13],["B",13,1,8,-5]] },
+  similarity: { grid: [10,8], lines: [[[5,1],[1,7]],[[5,1],[9,7]],[[3,4],[7,4]],[[1,7],[9,7]]],
+    labels: [["O",5,1,9,-7],["A",3,4,-18,-4],["B",7,4,8,-4],["C",1,7,-13,15],["D",9,7,8,14]] },
+  tilt: { grid: [8,8], polygon: [[1,6],[7,7],[4,1]] },
+  trapArea: { grid: [11,7], polygon: [[1,5],[3,1],[8,1],[10,5]] },
+  circles: { grid: [17,12], circles: [[6,6,5],[14,7,2]], points: [[6,6],[14,7]] },
+  lengths: { grid: [16,10], circles: [[5,5,4],[12,5,3]], points: [[5,5],[12,5]] }
+};
+
+const grid = "На клетчатой бумаге с размером клетки 1 × 1";
+const tasks = [
+  { section: "Длины и средние линии", label: "Катет", shape: "legs", shk: 6, answer: 7,
+    text: `${grid} изображён прямоугольный треугольник. Найди длину его большего катета.`,
+    hint: "Посчитай клетки вдоль двух сторон, которые образуют прямой угол.",
+    solution: "Длины катетов равны 5 и 7. Больший катет равен 7." },
+  { label: "Расстояние до середины", shape: "midpoint", shk: 4, answer: 3,
+    text: `${grid} отмечены точки A, B и C. Найди расстояние от A до середины BC.`,
+    hint: "Раздели вертикальный отрезок BC на две равные части и проведи горизонталь до A.",
+    solution: "Длина BC равна 6. Его середина находится на 3 клетки ниже B, на одной горизонтали с A. До A по горизонтали 3 клетки." },
+  { label: "Средняя линия треугольника", shape: "midline", shk: 5, answer: 4,
+    text: `${grid} изображён треугольник ABC. Найди длину средней линии, параллельной AC.`,
+    hint: "Средняя линия треугольника вдвое короче стороны, которой она параллельна.",
+    solution: "Сторона AC занимает 8 клеток. Длина средней линии равна 8 : 2 = 4." },
+  { label: "Средняя линия трапеции", shape: "trapMid", shk: 7, answer: 8,
+    text: `${grid} изображена трапеция. Найди длину её средней линии.`,
+    hint: "Найди длины двух горизонтальных оснований.",
+    solution: "Основания равны 6 и 10. Длина средней линии равна (6 + 10) : 2 = 8." },
+  { label: "Наклонный отрезок", shape: "distance", answer: 15,
+    text: `${grid} отмечены точки A и B. Найди длину AB.`,
+    hint: "Дострой прямоугольный треугольник и посчитай горизонтальный и вертикальный шаги от A до B.",
+    solution: "Шаги равны 12 и 9. По теореме Пифагора AB = √(12² + 9²) = √225 = 15." },
+  { section: "Площади фигур", label: "Площадь по клеткам", shape: "cells", shk: 12, answer: 10,
+    text: `${grid} изображена фигура. Найди её площадь.`,
+    hint: "Разбей фигуру на горизонтальные полосы высотой в одну клетку.",
+    solution: "В полосах сверху вниз лежат 1, 3, 1, 2 и 3 клетки. Сумма 1 + 3 + 1 + 2 + 3 равна 10." },
+  { label: "Площадь треугольника", shape: "triangle", shk: 9, answer: 12,
+    text: `${grid} изображён треугольник. Найди его площадь.`,
+    hint: "Возьми нижнюю сторону за основание и проведи к ней вертикальную высоту.",
+    solution: "Основание равно 8, высота равна 3. Площадь равна 8 · 3 : 2 = 12." },
+  { label: "Площадь параллелограмма", shape: "parallelogram", shk: 11, answer: 10,
+    text: `${grid} изображён параллелограмм. Найди его площадь.`,
+    hint: "Высота равна расстоянию между горизонтальными основаниями.",
+    solution: "Длина основания равна 5, высота равна 2. Площадь равна 5 · 2 = 10." },
+  { label: "Площадь ромба", shape: "diamond", shk: 3, answer: 6,
+    text: `${grid} изображён ромб. Найди его площадь.`,
+    hint: "Соедини противоположные вершины и посчитай длины диагоналей.",
+    solution: "Диагонали равны 2 и 6. Площадь равна 2 · 6 : 2 = 6." },
+  { label: "Площадь трапеции", shape: "trapArea", answer: 28,
+    text: `${grid} изображена трапеция. Найди её площадь.`,
+    hint: "Умножь полусумму оснований на высоту.",
+    solution: "Основания равны 5 и 9, высота равна 4. Площадь равна (5 + 9) · 4 : 2 = 28." },
+  { label: "Треугольник без горизонтальной стороны", shape: "tilt", answer: 16.5,
+    text: `${grid} изображён треугольник. Найди его площадь.`,
+    hint: "Обведи треугольник прямоугольником 6 × 6 и вычти площади трёх прямоугольных треугольников по углам.",
+    solution: "Площадь прямоугольника равна 36. Площади трёх углов равны 3 · 5 : 2 = 7,5, 3 · 6 : 2 = 9 и 6 · 1 : 2 = 3. Искомая площадь равна 36 − 7,5 − 9 − 3 = 16,5." },
+  { section: "Отношения и углы", label: "Тангенс угла", shape: "angle1", shk: 1, answer: 1.25,
+    text: "Найди тангенс угла AOB на рисунке.",
+    hint: "Опусти из B перпендикуляр на OA. Тангенс равен отношению вертикального катета к горизонтальному.",
+    solution: "От O до B нужно подняться на 5 клеток и пройти вправо 4 клетки. tg ∠AOB = 5 : 4 = 1,25." },
+  { label: "Тангенс острого угла", shape: "angle2", shk: 2, answer: 0.25,
+    text: "Найди тангенс угла AOB на рисунке.",
+    hint: "Считай горизонтальный шаг от O до проекции точки B.",
+    solution: "Вертикальный шаг равен 1, горизонтальный равен 4. tg ∠AOB = 1 : 4 = 0,25." },
+  { label: "Параллельные отрезки", shape: "similarity", answer: 2,
+    text: `${grid} изображён треугольник OCD. Во сколько раз отрезок CD длиннее отрезка AB?`,
+    hint: "Оба отрезка горизонтальные. Можно посчитать их длины или сравнить высоты подобных треугольников.",
+    solution: "Длина CD равна 8, длина AB равна 4. Отношение 8 : 4 равно 2." },
+  { label: "Площади кругов", shape: "circles", answer: 6.25,
+    text: `${grid} изображены два круга. Во сколько раз площадь большего круга больше площади меньшего?`,
+    hint: "Сначала посчитай радиусы от отмеченных центров. Для площадей отношение радиусов нужно возвести в квадрат.",
+    solution: "Радиусы равны 5 и 2. Отношение площадей равно 5² : 2² = 25 : 4 = 6,25." },
+  { label: "Длины окружностей", shape: "lengths", answer: 0.75,
+    text: `${grid} изображены две окружности. Какую часть длины большей окружности составляет длина меньшей?`,
+    hint: "В формуле C = 2πr общий множитель 2π сократится. Сравни радиусы в порядке из вопроса.",
+    solution: "Радиусы равны 4 и 3. Отношение длины меньшей окружности к длине большей равно 3 : 4 = 0,75." }
+];
+
+const example = {
+  grid: shapes.example,
+  steps: ["Возьми АС за основание. От А до С шесть клеток.", "Опусти высоту ВН. Между В и Н три клетки.", "Подставь в формулу площади. 6 · 3 : 2 = 9."]
+};
+
+if (typeof module !== "undefined") module.exports = { shapes, tasks, example };
+</script>
+  <script>const site = document.documentElement;
+const layer = document.getElementById("tasks");
+const nav = document.getElementById("task-nav");
+const toolbar = document.querySelector(".ink-toolbar");
+const modeNote = document.getElementById("mode-note");
+const modes = {
+  scroll: "Включи ручку, чтобы писать прямо по условию и в черновике.",
+  pen: "Ручка включена. Листай по краю страницы или между полями.",
+  marker: "Маркер включён. Листай по краю страницы или между полями.",
+  eraser: "Проведи ластиком по записи. Листай за пределами полей."
+};
+const namespace = "igor-exam:oge-18:v1:";
+
+function readTask(index) {
+  try {
+    return JSON.parse(localStorage.getItem(namespace + index)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveTask(index, data) {
+  try {
+    localStorage.setItem(namespace + index, JSON.stringify(data));
+  } catch {
+    document.querySelector(".footer p:nth-child(2)").textContent =
+      "Браузер не смог сохранить последние изменения. Они доступны, пока открыта эта страница.";
+  }
+}
+
+function diagram(shape, description) {
+  const step = 27;
+  const margin = 10;
+  const [cols, rows] = shape.grid;
+  const x = value => value * step + margin;
+  const y = value => value * step + margin;
+  const pointList = points => points.map(([col, row]) => `${x(col)},${y(row)}`).join(" ");
+  const width = x(cols) + margin;
+  const height = y(rows) + margin;
+  const vertical = Array.from({ length: cols + 1 }, (_, i) => `M${x(i)} ${margin}V${y(rows)}`).join("");
+  const horizontal = Array.from({ length: rows + 1 }, (_, i) => `M${margin} ${y(i)}H${x(cols)}`).join("");
+  const fig = [
+    shape.polygon ? `<polygon class="figure" points="${pointList(shape.polygon)}"/>` : "",
+    ...(shape.lines || []).map(points => `<polyline class="edge" points="${pointList(points)}"/>`),
+    ...(shape.dashed || []).map(points => `<polyline class="guide" points="${pointList(points)}"/>`),
+    ...(shape.circles || []).map(([col, row, r]) => `<circle class="figure" cx="${x(col)}" cy="${y(row)}" r="${r * step}"/>`),
+    ...(shape.points || []).map(([col, row]) => `<circle class="point" cx="${x(col)}" cy="${y(row)}" r="3.5"/>`),
+    ...(shape.labels || []).map(([label, col, row, dx, dy]) => `<text x="${x(col) + dx}" y="${y(row) + dy}">${label}</text>`)
+  ].join("");
+  return `<figure class="diagram" style="--diagram-width:${width}px">
+    <svg role="img" aria-label="${description}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${width}" height="${height}" rx="7" fill="#fbfdff"/>
+      <path class="grid-lines" d="${vertical}${horizontal}"/>${fig}
+    </svg>
+  </figure>`;
+}
+
+function activateMode(mode) {
+  site.dataset.mode = mode;
+  toolbar.querySelectorAll("button[data-mode]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+  });
+  modeNote.textContent = modes[mode];
+}
+
+toolbar.addEventListener("click", event => {
+  const button = event.target.closest("button[data-mode]");
+  if (button) activateMode(button.dataset.mode);
+});
+
+function attachInk(card, name, data, persist) {
+  const canvas = card.querySelector(`[data-canvas="${name}"]`);
+  const ctx = canvas.getContext("2d");
+  const figure = canvas.parentElement.querySelector(".diagram");
+  const buttons = card.querySelector(`[data-actions="${name}"]`);
+  const undo = buttons.querySelector("[data-undo]");
+  const clear = buttons.querySelector("[data-clear]");
+  data[name] ||= [];
+  let history = [];
+  let active;
+  let frame = 0;
+
+  function bounds(element) {
+    const box = canvas.getBoundingClientRect();
+    const target = element?.getBoundingClientRect() || box;
+    return { x: target.left - box.left, y: target.top - box.top, w: target.width, h: target.height };
+  }
+
+  function paint() {
+    frame = 0;
+    const surface = bounds();
+    if (!surface.w || !surface.h) return;
+    const ratio = window.devicePixelRatio || 1;
+    const width = Math.round(surface.w * ratio);
+    const height = Math.round(surface.h * ratio);
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    ctx.setTransform(width / surface.w, 0, 0, height / surface.h, 0, 0);
+    ctx.clearRect(0, 0, surface.w, surface.h);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    const target = figure && bounds(figure);
+    const strokes = active ? [...data[name], active.stroke] : data[name];
+    for (const stroke of strokes) {
+      const box = stroke.onFigure && target ? target : surface;
+      ctx.globalCompositeOperation = stroke.mode === "eraser" ? "destination-out" : "source-over";
+      ctx.strokeStyle = stroke.mode === "marker" ? "rgba(244,174,0,.36)" : "#1d50b6";
+      ctx.lineWidth = { pen: 2.45, marker: 13, eraser: 20 }[stroke.mode];
+      ctx.beginPath();
+      stroke.points.forEach(([px, py], index) => {
+        const x = box.x + px * box.w;
+        const y = box.y + py * box.h;
+        if (index === 0) {
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + .01, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      });
+      ctx.stroke();
+    }
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  function schedulePaint() {
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+
+  function updateButtons() {
+    undo.disabled = !history.length && !data[name].length;
+    clear.disabled = !data[name].length;
+  }
+
+  function commit(strokes) {
+    history.push(data[name]);
+    if (history.length > 35) history.shift();
+    data[name] = strokes;
+    updateButtons();
+    schedulePaint();
+    persist();
+  }
+
+  function appendPoint(event) {
+    const { left, top } = canvas.getBoundingClientRect();
+    const box = bounds(active.stroke.onFigure ? figure : canvas);
+    if (!box.w || !box.h) return;
+    const px = (event.clientX - left - box.x) / box.w;
+    const py = (event.clientY - top - box.y) / box.h;
+    const points = active.stroke.points;
+    const last = points.at(-1);
+    if (!last || Math.hypot((px - last[0]) * box.w, (py - last[1]) * box.h) >= .9) {
+      points.push([Number(px.toFixed(5)), Number(py.toFixed(5))]);
+    }
+  }
+
+  canvas.addEventListener("pointerdown", event => {
+    if (site.dataset.mode === "scroll" || active || event.button !== 0 || !event.isPrimary) return;
+    event.preventDefault();
+    const target = figure?.getBoundingClientRect();
+    const onFigure = Boolean(target && event.clientX >= target.left && event.clientX <= target.right &&
+      event.clientY >= target.top && event.clientY <= target.bottom);
+    active = { pointerId: event.pointerId, stroke: { mode: site.dataset.mode, onFigure, points: [] } };
+    canvas.setPointerCapture(event.pointerId);
+    appendPoint(event);
+    schedulePaint();
+  });
+  canvas.addEventListener("pointermove", event => {
+    if (active?.pointerId !== event.pointerId) return;
+    event.preventDefault();
+    const samples = event.getCoalescedEvents?.();
+    if (samples?.length) {
+      for (const sample of samples) appendPoint(sample);
+    } else {
+      appendPoint(event);
+    }
+    schedulePaint();
+  });
+  function finish(event) {
+    if (active?.pointerId !== event.pointerId) return;
+    if (event.type === "pointerup") appendPoint(event);
+    const { stroke } = active;
+    active = undefined;
+    if (stroke.points.length) commit([...data[name], stroke]);
+  }
+  canvas.addEventListener("pointerup", finish);
+  canvas.addEventListener("pointercancel", finish);
+  canvas.addEventListener("lostpointercapture", finish);
+  canvas.addEventListener("contextmenu", event => event.preventDefault());
+  canvas.addEventListener("wheel", event => {
+    if (site.dataset.mode !== "scroll" && !event.ctrlKey) event.preventDefault();
+  }, { passive: false });
+  undo.addEventListener("click", () => {
+    data[name] = history.length ? history.pop() : data[name].slice(0, -1);
+    updateButtons();
+    schedulePaint();
+    persist();
+  });
+  clear.addEventListener("click", () => commit([]));
+  new ResizeObserver(schedulePaint).observe(canvas);
+  updateButtons();
+}
+
+function parseAnswer(raw) {
+  const value = raw.trim().replace("−", "-").replace(",", ".");
+  return /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(value) ? Number(value) : NaN;
+}
+
+function showResult(output, raw, expected, checked) {
+  const value = parseAnswer(raw);
+  const valid = Number.isFinite(value);
+  const correct = checked && value === expected;
+  output.className = correct ? "good" : checked ? "wrong" : "";
+  output.textContent = !checked ? "" : correct ? "Верно!" :
+    valid ? "Пока неверно. Проверь счёт клеток или загляни в подсказку." : "Введи число, например 7,5.";
+  return correct;
+}
+
+const states = tasks.map((_, index) => readTask(index + 1));
+const progress = document.getElementById("progress");
+
+function updateProgress() {
+  const solved = states.filter(({ correct }) => correct).length;
+  progress.value = solved;
+  document.getElementById("progress-label").textContent = `${solved} из ${tasks.length}`;
+}
+
+function surfaceActions(name, title, buttonSuffix) {
+  return `<div class="surface-actions" data-actions="${name}">
+    <strong>${title}</strong>
+    <button class="small-button" type="button" data-undo aria-label="Отменить штрих ${buttonSuffix}">Отменить</button>
+    <button class="small-button" type="button" data-clear aria-label="Очистить рисунок ${buttonSuffix}">Очистить</button>
+  </div>`;
+}
+
+tasks.forEach((task, index) => {
+  const n = index + 1;
+  const data = states[index];
+  if (task.section) {
+    const section = document.createElement("h3");
+    section.className = "group-title";
+    section.textContent = task.section;
+    layer.append(section);
+  }
+  const link = document.createElement("a");
+  link.href = `#task-${n}`;
+  link.textContent = n;
+  nav.append(link);
+
+  const card = document.createElement("article");
+  card.id = `task-${n}`;
+  card.className = "task";
+  card.innerHTML = `
+    <h4 class="task-heading"><span class="number">${n}</span>${task.label}</h4>
+    ${surfaceActions("condition", "Условие и чертёж", "на условии")}
+    <div class="surface condition"><p>${task.text}</p>${diagram(shapes[task.shape], `Чертёж к задаче ${n}`)}
+      <canvas class="ink" data-canvas="condition" aria-label="Рисование по условию"></canvas>
+    </div>
+    ${surfaceActions("draft", "Черновик в клетку", "в черновике")}
+    <div class="surface draft"><canvas class="ink" data-canvas="draft" aria-label="Рисование в черновике"></canvas></div>
+    <details class="typed"><summary>Набрать решение текстом</summary><textarea aria-label="Текст решения к задаче ${n}"></textarea></details>
+    <form class="answer-row">
+      <label for="answer-${n}">Ответ</label>
+      <div class="answer-controls"><input id="answer-${n}" type="text" inputmode="decimal" autocomplete="off" placeholder="Число">
+      <button class="button primary" type="submit">Проверить</button></div>
+      <output aria-live="polite"></output>
+    </form>
+    <details><summary>Подсказка</summary><p>${task.hint}</p></details>
+    <details><summary>Решение</summary><p>${task.solution}</p></details>`;
+  layer.append(card);
+
+  const persist = () => saveTask(n, data);
+  const answer = card.querySelector("input");
+  const result = card.querySelector("output");
+  const typed = card.querySelector(".typed");
+  const notes = typed.querySelector("textarea");
+  answer.value = data.answer || "";
+  notes.value = data.notes || "";
+  typed.open = !!notes.value;
+
+  function updateCard() {
+    data.correct = showResult(result, answer.value, task.answer, data.checked);
+    link.classList.toggle("done", !!data.correct);
+    link.setAttribute("aria-label", `Задача ${n}${data.correct ? ", решена" : ""}`);
+    updateProgress();
+  }
+  answer.addEventListener("input", () => {
+    data.answer = answer.value;
+    data.checked = false;
+    updateCard();
+    persist();
+  });
+  notes.addEventListener("input", () => {
+    data.notes = notes.value;
+    persist();
+  });
+  card.querySelector("form").addEventListener("submit", event => {
+    event.preventDefault();
+    data.answer = answer.value;
+    data.checked = true;
+    updateCard();
+    persist();
+  });
+  attachInk(card, "condition", data, persist);
+  attachInk(card, "draft", data, persist);
+  updateCard();
+});
+
+document.getElementById("hero-diagram").innerHTML = diagram(shapes.example, "Треугольник с проведённой высотой на клетчатой бумаге");
+document.getElementById("example-diagram").innerHTML = diagram(shapes.example, "Основание АС и высота ВН");
+document.getElementById("example-steps").innerHTML = example.steps.map(step => `<li>${step}</li>`).join("");
+document.getElementById("quick-check").addEventListener("submit", event => {
+  event.preventDefault();
+  showResult(document.getElementById("quick-result"), document.getElementById("quick-answer").value, 7.5, true);
+});
+</script>
+</body>
+</html>
