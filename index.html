@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Домашняя работа по математике ОГЭ № 18. Геометрия на клетчатой бумаге, проверка ответов и черновик с ручкой.">
+  <meta name="description" content="Домашняя работа по математике ОГЭ № 18. 30 заданий по образцам из конспекта, проверка ответов и черновик с ручкой.">
   <meta name="theme-color" content="#f5f8ff">
-  <title>ОГЭ № 18 · Геометрия на клетках | igor_exam</title>
+  <title>ОГЭ № 18 · Геометрия на клетчатой бумаге | igor_exam</title>
   <style>:root {
   color-scheme: light;
   --page: #f5f8ff;
@@ -43,7 +43,7 @@ h3 { font-size: 1.18rem; letter-spacing: -.014em; }
 .brand-icon { width: 23px; height: 23px; border-radius: 6px; background: repeating-linear-gradient(90deg, transparent 0 6px, #385db3 6px 7px), repeating-linear-gradient(0deg,#224caf 0 6px,#385db3 6px 7px); border: 1px solid #224caf; box-shadow: inset 6px -6px 0 -3px var(--yellow); }
 .hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) .72fr; gap: 32px; align-items: center; padding: clamp(28px, 5vw, 61px); margin: 28px 0 48px; border: 1px solid #c5d6f1; border-radius: 26px; background: #e8f0ff; }
 .subject { color: var(--blue-deep); font-weight: 750; margin-bottom: 13px; }
-h1 { font-size: clamp(2.4rem, 6vw, 4.65rem); letter-spacing: -.068em; }
+h1 { font-size: clamp(2.15rem, 5.3vw, 4.15rem); letter-spacing: -.06em; }
 .intro { margin-top: 17px; color: var(--subtle); font-size: clamp(1.04rem, 1.9vw, 1.17rem); max-width: 32rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .button, .modes button, .small-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 15px; border: 1px solid var(--line); border-radius: 10px; color: var(--blue-deep); background: var(--paper); font-weight: 700; text-decoration: none; }
@@ -122,7 +122,6 @@ output.wrong { color: var(--red); }
   .header-inner { min-height: 55px; }
   .hero { grid-template-columns: 1fr; gap: 16px; margin: 13px 0 30px; border-radius: 18px; }
   .hero-drawing .diagram { max-width: 220px; }
-  .wide-break { display: none; }
   .formula-grid, .example { grid-template-columns: 1fr; }
   .formula-grid { gap: 8px; }
   .example { padding: 13px; gap: 10px; }
@@ -151,8 +150,8 @@ output.wrong { color: var(--red); }
     <section class="hero" aria-labelledby="title">
       <div>
         <p class="subject">ОГЭ по математике · Домашняя работа</p>
-        <h1 id="title">№ 18. Геометрия<br class="wide-break"> на клетках</h1>
-        <p class="intro">Длины, площади и углы на клетчатой бумаге. Повтори формулы, разбери пример и реши 16 задач.</p>
+        <h1 id="title">№ 18. Геометрия на клетчатой бумаге</h1>
+        <p class="intro">30 заданий в том же порядке, что и в конспекте. В каждом задании изменены размеры на чертеже.</p>
         <div class="actions"><a class="button primary" href="#practice">Начать решать</a><a class="button" href="homework.pdf">Версия для печати</a></div>
       </div>
       <div class="hero-drawing" id="hero-diagram"></div>
@@ -164,22 +163,16 @@ output.wrong { color: var(--red); }
       <div class="formula-grid">
         <article class="formula"><h3>Длины</h3><p><strong>Длина наклонного отрезка</strong> равна √(Δx² + Δy²), где Δx и Δy — шаги по горизонтали и вертикали.</p><p><strong>Средняя линия</strong> равна a/2 в треугольнике и (a + b)/2 в трапеции.</p></article>
         <article class="formula"><h3>Площади</h3><p>У <strong>треугольника</strong> S = ah/2, у <strong>параллелограмма</strong> S = ah, у <strong>трапеции</strong> S = (a + b)h/2, у <strong>ромба</strong> S = d₁d₂/2.</p><p>Если считать неудобно, обведи фигуру прямоугольником и вычти площади лишних частей.</p></article>
-        <article class="formula"><h3>Углы и круги</h3><p><strong>Тангенс</strong> равен отношению противолежащего катета к прилежащему.</p><p>Длины окружностей относятся как радиусы, а <strong>площади кругов</strong> — как квадраты радиусов.</p></article>
+        <article class="formula"><h3>Отношения</h3><p>Длины <strong>параллельных сечений</strong> относятся как расстояния от них до общей вершины.</p><p>Отношение <strong>площадей кругов</strong> равно отношению квадратов радиусов.</p></article>
       </div>
       <article class="example">
         <div class="example-drawing" id="example-diagram"></div>
-        <div><h3>Разбор. Площадь треугольника</h3><ol id="example-steps"></ol>
-          <form id="quick-check" class="answer-row">
-            <label for="quick-answer">Теперь найди площадь при основании 5 и высоте 3.</label>
-            <div class="answer-controls"><input id="quick-answer" type="text" inputmode="decimal" placeholder="Ответ" autocomplete="off"><button type="submit" class="button primary">Проверить</button></div>
-            <output id="quick-result" aria-live="polite"></output>
-          </form>
-        </div>
+        <div><h3>Разбор. Площадь треугольника</h3><ol id="example-steps"></ol></div>
       </article>
     </section>
 
     <section id="practice" aria-labelledby="practice-title">
-      <div class="practice-heading"><div><h2 id="practice-title">Домашняя работа</h2><p class="section-intro">Вводи ответы числами. Для десятичной дроби подойдут запятая и точка.</p></div><div class="progress"><strong id="progress-label">0 из 16</strong><progress id="progress" value="0" max="16" aria-label="Задачи с верным ответом"></progress></div></div>
+      <div class="practice-heading"><div><h2 id="practice-title">Домашняя работа</h2><p class="section-intro">Вводи ответы числами. Для десятичной дроби подойдут запятая и точка.</p></div><div class="progress"><strong id="progress-label">0 из 30</strong><progress id="progress" value="0" max="30" aria-label="Задачи с верным ответом"></progress></div></div>
       <div class="ink-toolbar" aria-label="Инструменты рисования">
         <div class="modes" role="group" aria-label="Режим работы">
           <button type="button" data-mode="scroll" aria-pressed="true">Прокрутка</button>
@@ -194,109 +187,177 @@ output.wrong { color: var(--red); }
       <noscript>Для проверки ответов и рисования включи JavaScript. <a href="homework.pdf">Скачать задания в PDF</a>.</noscript>
     </section>
   </main>
-  <footer class="shell footer"><p>Задачи 1–4, 6–9, 12–13 подобраны по <a href="https://100ballnik.com/wp-content/uploads/2023/06/18_19_pract.pdf">материалу Школково</a>. Чертежи отрисованы заново.</p><p>Рисунки, текст и ответы сохраняются в этом браузере.</p><a href="#top">В начало</a></footer>
-  <script>// Coordinates count cells from the upper-left corner of each drawing.
-const shapes = {
-  example: { grid: [8, 6], polygon: [[1,5],[4,2],[7,5]], dashed: [[[4,2],[4,5]]],
-    labels: [["А",1,5,-12,16],["В",4,2,-6,-10],["С",7,5,5,16],["Н",4,5,-5,18]] },
-  angle1: { grid: [8,7], lines: [[[1,6],[7,6]],[[1,6],[5,1]]],
-    labels: [["O",1,6,-14,18],["A",7,6,6,16],["B",5,1,7,-5]] },
-  angle2: { grid: [8,4], lines: [[[1,3],[7,3]],[[1,3],[5,2]]],
-    labels: [["O",1,3,-14,18],["A",7,3,6,15],["B",5,2,7,-6]] },
-  diamond: { grid: [6,8], polygon: [[3,1],[4,4],[3,7],[2,4]] },
-  midpoint: { grid: [6,8], points: [[1,1],[4,4],[1,7]],
-    labels: [["B",1,1,-17,-4],["A",4,4,8,15],["C",1,7,-17,13]] },
-  midline: { grid: [10,5], polygon: [[1,4],[3,1],[9,4]],
-    labels: [["A",1,4,-12,17],["B",3,1,-15,-7],["C",9,4,6,17]] },
-  legs: { grid: [9,7], polygon: [[1,1],[1,6],[8,6]] },
-  trapMid: { grid: [12,7], polygon: [[1,6],[4,1],[10,1],[11,6]] },
-  triangle: { grid: [10,5], polygon: [[1,4],[4,1],[9,4]] },
-  parallelogram: { grid: [11,4], polygon: [[1,3],[5,1],[10,1],[6,3]] },
-  cells: { grid: [5,7], polygon: [[1,1],[2,1],[2,2],[4,2],[4,3],[2,3],[2,5],[3,5],[3,4],[4,4],[4,6],[1,6]] },
-  distance: { grid: [14,11], points: [[1,10],[13,1]], lines: [[[1,10],[13,1]]],
-    labels: [["A",1,10,-16,13],["B",13,1,8,-5]] },
-  similarity: { grid: [10,8], lines: [[[5,1],[1,7]],[[5,1],[9,7]],[[3,4],[7,4]],[[1,7],[9,7]]],
-    labels: [["O",5,1,9,-7],["A",3,4,-18,-4],["B",7,4,8,-4],["C",1,7,-13,15],["D",9,7,8,14]] },
-  tilt: { grid: [8,8], polygon: [[1,6],[7,7],[4,1]] },
-  trapArea: { grid: [11,7], polygon: [[1,5],[3,1],[8,1],[10,5]] },
-  circles: { grid: [17,12], circles: [[6,6,5],[14,7,2]], points: [[6,6],[14,7]] },
-  lengths: { grid: [16,10], circles: [[5,5,4],[12,5,3]], points: [[5,5],[12,5]] }
-};
+  <footer class="shell footer"><p id="storage-note">Рисунки, текст и ответы сохраняются в этом браузере.</p><a href="#top">В начало</a></footer>
+  <script>// Each task follows the same-numbered exercise in «№18 конс.pdf».
+// The coordinates count cells from the upper-left corner of the drawing.
+function trapezoid(top, bottom, height, inset) {
+  return {
+    grid: [bottom + 2, height + 2],
+    polygon: [[1, height + 1], [1 + inset, 1], [1 + inset + top, 1], [1 + bottom, height + 1]]
+  };
+}
 
-const grid = "На клетчатой бумаге с размером клетки 1 × 1";
-const tasks = [
-  { section: "Длины и средние линии", label: "Катет", shape: "legs", shk: 6, answer: 7,
-    text: `${grid} изображён прямоугольный треугольник. Найди длину его большего катета.`,
-    hint: "Посчитай клетки вдоль двух сторон, которые образуют прямой угол.",
-    solution: "Длины катетов равны 5 и 7. Больший катет равен 7." },
-  { label: "Расстояние до середины", shape: "midpoint", shk: 4, answer: 3,
-    text: `${grid} отмечены точки A, B и C. Найди расстояние от A до середины BC.`,
-    hint: "Раздели вертикальный отрезок BC на две равные части и проведи горизонталь до A.",
-    solution: "Длина BC равна 6. Его середина находится на 3 клетки ниже B, на одной горизонтали с A. До A по горизонтали 3 клетки." },
-  { label: "Средняя линия треугольника", shape: "midline", shk: 5, answer: 4,
-    text: `${grid} изображён треугольник ABC. Найди длину средней линии, параллельной AC.`,
-    hint: "Средняя линия треугольника вдвое короче стороны, которой она параллельна.",
-    solution: "Сторона AC занимает 8 клеток. Длина средней линии равна 8 : 2 = 4." },
-  { label: "Средняя линия трапеции", shape: "trapMid", shk: 7, answer: 8,
-    text: `${grid} изображена трапеция. Найди длину её средней линии.`,
-    hint: "Найди длины двух горизонтальных оснований.",
-    solution: "Основания равны 6 и 10. Длина средней линии равна (6 + 10) : 2 = 8." },
-  { label: "Наклонный отрезок", shape: "distance", answer: 15,
-    text: `${grid} отмечены точки A и B. Найди длину AB.`,
-    hint: "Дострой прямоугольный треугольник и посчитай горизонтальный и вертикальный шаги от A до B.",
-    solution: "Шаги равны 12 и 9. По теореме Пифагора AB = √(12² + 9²) = √225 = 15." },
-  { section: "Площади фигур", label: "Площадь по клеткам", shape: "cells", shk: 12, answer: 10,
-    text: `${grid} изображена фигура. Найди её площадь.`,
-    hint: "Разбей фигуру на горизонтальные полосы высотой в одну клетку.",
-    solution: "В полосах сверху вниз лежат 1, 3, 1, 2 и 3 клетки. Сумма 1 + 3 + 1 + 2 + 3 равна 10." },
-  { label: "Площадь треугольника", shape: "triangle", shk: 9, answer: 12,
-    text: `${grid} изображён треугольник. Найди его площадь.`,
-    hint: "Возьми нижнюю сторону за основание и проведи к ней вертикальную высоту.",
-    solution: "Основание равно 8, высота равна 3. Площадь равна 8 · 3 : 2 = 12." },
-  { label: "Площадь параллелограмма", shape: "parallelogram", shk: 11, answer: 10,
-    text: `${grid} изображён параллелограмм. Найди его площадь.`,
-    hint: "Высота равна расстоянию между горизонтальными основаниями.",
-    solution: "Длина основания равна 5, высота равна 2. Площадь равна 5 · 2 = 10." },
-  { label: "Площадь ромба", shape: "diamond", shk: 3, answer: 6,
-    text: `${grid} изображён ромб. Найди его площадь.`,
-    hint: "Соедини противоположные вершины и посчитай длины диагоналей.",
-    solution: "Диагонали равны 2 и 6. Площадь равна 2 · 6 : 2 = 6." },
-  { label: "Площадь трапеции", shape: "trapArea", answer: 28,
-    text: `${grid} изображена трапеция. Найди её площадь.`,
-    hint: "Умножь полусумму оснований на высоту.",
-    solution: "Основания равны 5 и 9, высота равна 4. Площадь равна (5 + 9) · 4 : 2 = 28." },
-  { label: "Треугольник без горизонтальной стороны", shape: "tilt", answer: 16.5,
-    text: `${grid} изображён треугольник. Найди его площадь.`,
-    hint: "Обведи треугольник прямоугольником 6 × 6 и вычти площади трёх прямоугольных треугольников по углам.",
-    solution: "Площадь прямоугольника равна 36. Площади трёх углов равны 3 · 5 : 2 = 7,5, 3 · 6 : 2 = 9 и 6 · 1 : 2 = 3. Искомая площадь равна 36 − 7,5 − 9 − 3 = 16,5." },
-  { section: "Отношения и углы", label: "Тангенс угла", shape: "angle1", shk: 1, answer: 1.25,
-    text: "Найди тангенс угла AOB на рисунке.",
-    hint: "Опусти из B перпендикуляр на OA. Тангенс равен отношению вертикального катета к горизонтальному.",
-    solution: "От O до B нужно подняться на 5 клеток и пройти вправо 4 клетки. tg ∠AOB = 5 : 4 = 1,25." },
-  { label: "Тангенс острого угла", shape: "angle2", shk: 2, answer: 0.25,
-    text: "Найди тангенс угла AOB на рисунке.",
-    hint: "Считай горизонтальный шаг от O до проекции точки B.",
-    solution: "Вертикальный шаг равен 1, горизонтальный равен 4. tg ∠AOB = 1 : 4 = 0,25." },
-  { label: "Параллельные отрезки", shape: "similarity", answer: 2,
-    text: `${grid} изображён треугольник OCD. Во сколько раз отрезок CD длиннее отрезка AB?`,
-    hint: "Оба отрезка горизонтальные. Можно посчитать их длины или сравнить высоты подобных треугольников.",
-    solution: "Длина CD равна 8, длина AB равна 4. Отношение 8 : 4 равно 2." },
-  { label: "Площади кругов", shape: "circles", answer: 6.25,
-    text: `${grid} изображены два круга. Во сколько раз площадь большего круга больше площади меньшего?`,
-    hint: "Сначала посчитай радиусы от отмеченных центров. Для площадей отношение радиусов нужно возвести в квадрат.",
-    solution: "Радиусы равны 5 и 2. Отношение площадей равно 5² : 2² = 25 : 4 = 6,25." },
-  { label: "Длины окружностей", shape: "lengths", answer: 0.75,
-    text: `${grid} изображены две окружности. Какую часть длины большей окружности составляет длина меньшей?`,
-    hint: "В формуле C = 2πr общий множитель 2π сократится. Сравни радиусы в порядке из вопроса.",
-    solution: "Радиусы равны 4 и 3. Отношение длины меньшей окружности к длине большей равно 3 : 4 = 0,75." }
-];
+function rhombus(width, height) {
+  const midX = 1 + width / 2;
+  const midY = 1 + height / 2;
+  return {
+    grid: [width + 2, height + 2],
+    polygon: [[1, midY], [midX, 1], [width + 1, midY], [midX, height + 1]]
+  };
+}
+
+function verticalCut(grid, vertex, top, bottom, cutX, closed = false) {
+  const ratio = (cutX - vertex[0]) / (top[0] - vertex[0]);
+  const a = [cutX, vertex[1] + ratio * (top[1] - vertex[1])];
+  const b = [cutX, vertex[1] + ratio * (bottom[1] - vertex[1])];
+  return {
+    grid,
+    lines: [[top, vertex, bottom], [a, b], ...(closed ? [[top, bottom]] : [])],
+    labels: [["A", ...a, -10, -5], ["B", ...b, -10, 17]]
+  };
+}
+
+function pointOnSide(grid, a, b, c, sideStart, sideEnd, ratio, offset) {
+  const m = sideStart.map((coordinate, axis) => coordinate + ratio * (sideEnd[axis] - coordinate));
+  return {
+    grid, polygon: [a, b, c], points: [m],
+    labels: [["A", ...a, -15, 14], ["B", ...b, 6, -6], ["C", ...c, 5, 16], ["M", ...m, ...offset]]
+  };
+}
 
 const example = {
-  grid: shapes.example,
+  grid: {
+    grid: [8, 6], polygon: [[1,5],[4,2],[7,5]], dashed: [[[4,2],[4,5]]],
+    labels: [["А",1,5,-12,16],["В",4,2,-6,-10],["С",7,5,5,16],["Н",4,5,-5,18]]
+  },
   steps: ["Возьми АС за основание. От А до С шесть клеток.", "Опусти высоту ВН. Между В и Н три клетки.", "Подставь в формулу площади. 6 · 3 : 2 = 9."]
 };
 
-if (typeof module !== "undefined") module.exports = { shapes, tasks, example };
+const unitGrid = "На клетчатой бумаге с размером клетки 1 × 1";
+const grid = "На клетчатой бумаге";
+const prompts = {
+  triangleArea: `${unitGrid} изображён треугольник. Найдите его площадь.`,
+  rightLeg: `${unitGrid} изображён прямоугольный треугольник. Найдите длину его большего катета.`,
+  triangleMidline: `${unitGrid} изображён треугольник ABC. Найдите длину его средней линии, параллельной стороне AC.`,
+  parallelogramArea: `${unitGrid} изображён параллелограмм. Найдите его площадь.`,
+  rhombusDiagonal: `${unitGrid} изображён ромб. Найдите длину его большей диагонали.`,
+  rhombusArea: `${unitGrid} изображён ромб. Найдите площадь этого ромба.`,
+  trapezoidMidline: `${unitGrid} изображена трапеция. Найдите длину её средней линии.`,
+  trapezoidArea: `${unitGrid} изображена трапеция. Найдите её площадь.`,
+  distance: `${unitGrid} изображены две точки. Найдите расстояние между ними.`,
+  segment: `${unitGrid} изображена фигура. Найдите длину отрезка AB по данным чертежа.`,
+  circleRatio: `${grid} изображены два круга. Во сколько раз площадь большего круга больше площади меньшего?`
+};
+
+const hints = {
+  triangleArea: "Возьмите горизонтальную сторону за основание. Проведите к ней высоту из верхней вершины.",
+  rightLeg: "Посчитайте клетки вдоль двух сторон, которые образуют прямой угол.",
+  triangleMidline: "Средняя линия треугольника равна половине стороны, которой она параллельна.",
+  parallelogramArea: "Высота равна расстоянию между горизонтальными сторонами. Сосчитайте его по вертикали.",
+  rhombusDiagonal: "Соедините противоположные вершины и сравните длины диагоналей.",
+  rhombusArea: "Найдите длины диагоналей. Площадь ромба равна половине их произведения.",
+  trapezoidMidline: "Найдите длины двух горизонтальных оснований и вычислите их полусумму.",
+  trapezoidArea: "Умножьте полусумму оснований на высоту.",
+  distance: "Горизонтальный и вертикальный шаги между точками образуют катеты. Найдите гипотенузу.",
+  segment: "Продлите стороны, если нужно. Сравните сечения, параллельные AB, по расстояниям от общей вершины.",
+  circleRatio: "Сравните квадраты радиусов. Если радиус наклонный, его квадрат можно найти по теореме Пифагора."
+};
+
+function task(group, label, shape, answer, solution, section) {
+  return { label, shape, answer, solution, section, text: prompts[group], hint: hints[group] };
+}
+
+const tasks = [
+  task("triangleArea", "Площадь треугольника",
+    { grid: [10,6], polygon: [[1,5],[3,2],[9,5]] }, 12,
+    "Основание равно 8, высота равна 3. Площадь равна 8 · 3 : 2 = 12.", "Треугольники"),
+  task("triangleArea", "Площадь треугольника",
+    { grid: [11,9], polygon: [[1,8],[3,2],[10,8]] }, 27,
+    "Основание равно 9, высота равна 6. Площадь равна 9 · 6 : 2 = 27."),
+  task("rightLeg", "Больший катет",
+    { grid: [10,6], polygon: [[1,1],[1,5],[9,5]] }, 8,
+    "Катеты равны 4 и 8. Длина большего катета равна 8."),
+  task("rightLeg", "Больший катет",
+    { grid: [11,9], polygon: [[1,1],[1,8],[10,8]] }, 9,
+    "Катеты равны 7 и 9. Длина большего катета равна 9."),
+  task("triangleMidline", "Средняя линия треугольника",
+    { grid: [7,5], polygon: [[1,4],[2,1],[6,4]],
+      labels: [["A",1,4,-12,17],["B",2,1,-14,-7],["C",6,4,5,17]] }, 2.5,
+    "Сторона AC занимает 5 клеток. Длина средней линии равна 5 : 2 = 2,5."),
+  task("triangleMidline", "Средняя линия треугольника",
+    { grid: [9,8], polygon: [[1,7],[2,1],[8,7]],
+      labels: [["A",1,7,-12,17],["B",2,1,-14,-7],["C",8,7,5,17]] }, 3.5,
+    "Сторона AC занимает 7 клеток. Длина средней линии равна 7 : 2 = 3,5."),
+  task("parallelogramArea", "Площадь параллелограмма",
+    { grid: [10,5], polygon: [[1,4],[3,1],[9,1],[7,4]] }, 18,
+    "Основание равно 6, высота равна 3. Площадь равна 6 · 3 = 18.", "Параллелограммы и ромбы"),
+  task("parallelogramArea", "Площадь параллелограмма",
+    { grid: [12,7], polygon: [[1,6],[3,1],[11,1],[9,6]] }, 40,
+    "Основание равно 8, высота равна 5. Площадь равна 8 · 5 = 40."),
+  task("rhombusDiagonal", "Большая диагональ ромба", rhombus(12, 4), 12,
+    "Горизонтальная диагональ равна 12, вертикальная равна 4. Большая диагональ равна 12."),
+  task("rhombusDiagonal", "Большая диагональ ромба", rhombus(8, 6), 8,
+    "Горизонтальная диагональ равна 8, вертикальная равна 6. Большая диагональ равна 8."),
+  task("rhombusArea", "Площадь ромба", rhombus(14, 2), 14,
+    "Диагонали равны 14 и 2. Площадь равна 14 · 2 : 2 = 14."),
+  task("rhombusArea", "Площадь ромба", rhombus(10, 8), 40,
+    "Диагонали равны 10 и 8. Площадь равна 10 · 8 : 2 = 40."),
+  task("trapezoidMidline", "Средняя линия трапеции", trapezoid(4, 9, 6, 2), 6.5,
+    "Основания равны 4 и 9. Длина средней линии равна (4 + 9) : 2 = 6,5.", "Трапеции"),
+  task("trapezoidMidline", "Средняя линия трапеции", trapezoid(5, 11, 7, 2), 8,
+    "Основания равны 5 и 11. Длина средней линии равна (5 + 11) : 2 = 8."),
+  task("trapezoidArea", "Площадь трапеции", trapezoid(4, 8, 2, 1), 12,
+    "Основания равны 4 и 8, высота равна 2. Площадь равна (4 + 8) · 2 : 2 = 12."),
+  task("trapezoidArea", "Площадь трапеции", trapezoid(5, 9, 4, 3), 28,
+    "Основания равны 5 и 9, высота равна 4. Площадь равна (5 + 9) · 4 : 2 = 28."),
+  task("distance", "Расстояние между точками", { grid: [11,14], points: [[1,13],[10,1]] }, 15,
+    "Шаги по горизонтали и вертикали равны 9 и 12. Расстояние равно √(9² + 12²) = 15.", "Расстояния и отрезки"),
+  task("distance", "Расстояние между точками", { grid: [17,10], points: [[1,1],[16,9]] }, 17,
+    "Шаги по горизонтали и вертикали равны 15 и 8. Расстояние равно √(15² + 8²) = 17."),
+  task("segment", "Длина отрезка AB",
+    verticalCut([6,7], [5,3], [1,1], [1,6], 3, true), 2.5,
+    "Левый вертикальный отрезок равен 5. От правой вершины до AB две клетки по горизонтали, до левого отрезка четыре. Поэтому AB = 5 · 2 : 4 = 2,5."),
+  task("segment", "Длина отрезка AB",
+    verticalCut([6,9], [1,3], [5,1], [5,8], 3, true), 3.5,
+    "Правый вертикальный отрезок равен 7. От левой вершины до AB две клетки по горизонтали, до правого отрезка четыре. Поэтому AB = 7 · 2 : 4 = 3,5."),
+  task("segment", "Длина отрезка AB",
+    verticalCut([8,11], [1,6], [7,1], [7,10], 3, true), 3,
+    "Правый вертикальный отрезок равен 9. От левой вершины до AB две клетки по горизонтали, до правого отрезка шесть. Поэтому AB = 9 · 2 : 6 = 3."),
+  task("segment", "Длина отрезка AB",
+    { grid: [8,10], lines: [[[1,9],[4,1],[6,9]], [[2.5,5],[5,5]]],
+      labels: [["A",2.5,5,-15,4],["B",5,5,6,4]] }, 2.5,
+    "Между нижними концами линий 5 клеток по горизонтали. От вершины до AB 4 клетки по вертикали, а до нижних концов 8. Поэтому AB = 5 · 4 : 8 = 2,5."),
+  task("segment", "Длина отрезка AB",
+    verticalCut([10,10], [1,3], [9,1], [9,9], 7), 6,
+    "На вертикали через правые концы линий разность высот равна 8. От левой вершины до AB по горизонтали 6 клеток, до концов линий 8. Поэтому AB = 8 · 6 : 8 = 6."),
+  { section: "Отношения отрезков", label: "Отношение AM и MC", answer: 2,
+    shape: pointOnSide([8,7], [1,5], [3,1], [7,6], [1,5], [7,6], 2/3, [4,17]),
+    text: `${grid} изображён треугольник ABC. Во сколько раз отрезок AM длиннее отрезка MC?`,
+    hint: "Отрезки лежат на одной прямой. Сравните их горизонтальные проекции.",
+    solution: "От A до M по горизонтали 4 клетки, от M до C 2 клетки. Длины относятся так же, поэтому AM : MC = 4 : 2 = 2." },
+  { label: "Отношение CM и BM", answer: 3,
+    shape: pointOnSide([7,8], [1,6], [2,1], [6,7], [2,1], [6,7], 1/4, [9,-5]),
+    text: `${grid} изображён треугольник ABC. Во сколько раз отрезок BM короче отрезка CM?`,
+    hint: "Сравните горизонтальные проекции. В вопросе нужно найти CM : BM.",
+    solution: "От B до M по горизонтали 1 клетка, от M до C 3 клетки. Поэтому CM : BM = 3 : 1 = 3." },
+  task("circleRatio", "Отношение площадей кругов",
+    { grid: [17,12], circles: [[6,6,5],[14,4,2]] }, 6.25,
+    "Радиусы равны 5 и 2. Отношение площадей равно 5² : 2² = 6,25.", "Круги"),
+  task("circleRatio", "Отношение площадей кругов",
+    { grid: [12,9], circles: [[4,5,3],[9,3,1]] }, 9,
+    "Радиусы равны 3 и 1. Отношение площадей равно 3² : 1² = 9."),
+  task("circleRatio", "Отношение площадей кругов",
+    { grid: [10,8], circles: [[4,5,Math.sqrt(5)],[8,3,1]], points: [[4,5],[8,3]] }, 5,
+    "От центра большого круга до точки его границы можно пройти 2 клетки по горизонтали и 1 по вертикали. Квадрат радиуса равен 2² + 1² = 5. Радиус меньшего круга равен 1, поэтому отношение равно 5."),
+  task("circleRatio", "Отношение площадей кругов",
+    { grid: [15,11], circles: [[6,6,4],[12,3,Math.sqrt(2)]], points: [[6,6],[12,3]] }, 8,
+    "Квадрат радиуса большого круга равен 4² = 16. Для малого круга можно пройти 1 клетку по горизонтали и 1 по вертикали. Квадрат малого радиуса равен 1² + 1² = 2. Отношение равно 16 : 2 = 8."),
+  task("circleRatio", "Отношение площадей кругов",
+    { grid: [19,13], circles: [[6,8,4],[14,5,Math.sqrt(10)]], points: [[6,8],[14,5]] }, 1.6,
+    "Квадрат радиуса большого круга равен 4² = 16. Для малого круга подходят шаги 1 и 3. Квадрат малого радиуса равен 1² + 3² = 10. Отношение равно 16 : 10 = 1,6.")
+];
+
+if (typeof module !== "undefined") module.exports = { tasks, example };
 </script>
   <script>const site = document.documentElement;
 const layer = document.getElementById("tasks");
@@ -309,7 +370,7 @@ const modes = {
   marker: "Маркер включён. Листай по краю страницы или между полями.",
   eraser: "Проведи ластиком по записи. Листай за пределами полей."
 };
-const namespace = "igor-exam:oge-18:v1:";
+const namespace = "igor-exam:oge-18:v2:";
 
 function readTask(index) {
   try {
@@ -323,7 +384,7 @@ function saveTask(index, data) {
   try {
     localStorage.setItem(namespace + index, JSON.stringify(data));
   } catch {
-    document.querySelector(".footer p:nth-child(2)").textContent =
+    document.getElementById("storage-note").textContent =
       "Браузер не смог сохранить последние изменения. Они доступны, пока открыта эта страница.";
   }
 }
@@ -517,6 +578,7 @@ function showResult(output, raw, expected, checked) {
 
 const states = tasks.map((_, index) => readTask(index + 1));
 const progress = document.getElementById("progress");
+progress.max = tasks.length;
 
 function updateProgress() {
   const solved = states.filter(({ correct }) => correct).length;
@@ -552,7 +614,7 @@ tasks.forEach((task, index) => {
   card.innerHTML = `
     <h4 class="task-heading"><span class="number">${n}</span>${task.label}</h4>
     ${surfaceActions("condition", "Условие и чертёж", "на условии")}
-    <div class="surface condition"><p>${task.text}</p>${diagram(shapes[task.shape], `Чертёж к задаче ${n}`)}
+    <div class="surface condition"><p>${task.text}</p>${diagram(task.shape, `Чертёж к задаче ${n}`)}
       <canvas class="ink" data-canvas="condition" aria-label="Рисование по условию"></canvas>
     </div>
     ${surfaceActions("draft", "Черновик в клетку", "в черновике")}
@@ -605,13 +667,9 @@ tasks.forEach((task, index) => {
   updateCard();
 });
 
-document.getElementById("hero-diagram").innerHTML = diagram(shapes.example, "Треугольник с проведённой высотой на клетчатой бумаге");
-document.getElementById("example-diagram").innerHTML = diagram(shapes.example, "Основание АС и высота ВН");
+document.getElementById("hero-diagram").innerHTML = diagram(example.grid, "Треугольник с проведённой высотой на клетчатой бумаге");
+document.getElementById("example-diagram").innerHTML = diagram(example.grid, "Основание АС и высота ВН");
 document.getElementById("example-steps").innerHTML = example.steps.map(step => `<li>${step}</li>`).join("");
-document.getElementById("quick-check").addEventListener("submit", event => {
-  event.preventDefault();
-  showResult(document.getElementById("quick-result"), document.getElementById("quick-answer").value, 7.5, true);
-});
 </script>
 </body>
 </html>
